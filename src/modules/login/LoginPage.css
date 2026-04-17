@@ -1,0 +1,75 @@
+/* ESTILOS EXCLUSIVOS PARA EL LOGIN */
+
+.login-page-wrapper {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+}
+
+/* Animación de Escáner */
+.scanner-line {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--color-accent, #00E5FF);
+    box-shadow: 0 0 15px var(--color-accent, #00E5FF), 0 0 30px var(--color-accent, #00E5FF);
+    opacity: 0.6;
+    animation: scan 4s infinite linear;
+    z-index: 5;
+}
+
+@keyframes scan {
+    0% {
+        top: -10%;
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 1;
+    }
+
+    90% {
+        opacity: 1;
+    }
+
+    100% {
+        top: 110%;
+        opacity: 0;
+    }
+}
+
+/* --- ARREGLO DE INPUTS (CASILLAS) --- */
+.form-control-tech {
+    background-color: rgba(255, 255, 255, 0.05) !important;
+    /* Un poco más claro */
+    border: 1px solid rgba(0, 229, 255, 0.3) !important;
+    color: #ffffff !important;
+    /* Lo que escribís es BLANCO PURO */
+    padding: 12px;
+    font-weight: 500;
+}
+
+/* ESTO ARREGLA EL TEXTO OSCURO (Placeholder) */
+.form-control-tech::placeholder {
+    color: rgba(255, 255, 255, 0.5) !important;
+    /* Blanco al 50% de opacidad */
+    opacity: 1;
+    /* Fix para Firefox */
+}
+
+.form-control-tech:focus {
+    background-color: rgba(5, 17, 48, 0.9) !important;
+    box-shadow: 0 0 15px rgba(0, 229, 255, 0.2);
+    border-color: var(--color-accent, #00E5FF) !important;
+}
+
+.input-group-text {
+    background-color: rgba(5, 17, 48, 0.8) !important;
+    border: 1px solid rgba(0, 229, 255, 0.3) !important;
+    border-right: none !important;
+    color: var(--color-accent, #00E5FF) !important;
+}

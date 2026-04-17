@@ -1,0 +1,280 @@
+/* ==========================================================================
+   RUTABIT CONTROL CENTER - CYBERPUNK THEME V3.0 (PERFORMANCE OPTIMIZED)
+   ========================================================================== */
+
+:root {
+    /* Core Palette */
+    --primary: #051130;
+    --secondary: #0a1f5c;
+    --accent: #00E5FF;
+    --glass-bg: rgba(5, 17, 48, 0.92);
+    /* Un poco más opaco para reducir carga de blur */
+
+    /* Text */
+    --text-main: #ffffff;
+    --text-muted: rgba(255, 255, 255, 0.7);
+
+    /* Traccar/MUI Overrides */
+    --mui-palette-primary-main: #00E5FF !important;
+    --mui-palette-background-default: #051130 !important;
+    --mui-palette-background-paper: #0a1f5c !important;
+    --mui-palette-text-primary: #ffffff !important;
+}
+
+/* --- 1. OPTIMIZACIÓN DEL RENDIMIENTO GLOBAL --- */
+
+html,
+body {
+    height: 100%;
+    background-color: var(--primary);
+    color: var(--text-main);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif !important;
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+    /* Texto más nítido */
+}
+
+/* Scrollbars Ligeras */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(0, 229, 255, 0.2);
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 229, 255, 0.5);
+}
+
+/* GRID DE FONDO OPTIMIZADO (FIXED) */
+/* Al usar position: fixed, el navegador no repinta el fondo al hacer scroll */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image:
+        linear-gradient(rgba(0, 229, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 229, 255, 0.03) 1px, transparent 1px);
+    background-size: 50px 50px;
+    pointer-events: none;
+    z-index: -1;
+    will-change: transform;
+    /* Le avisa a la GPU que esto es estático */
+}
+
+/* --- 2. INTERFAZ Y PANELES --- */
+
+/* Títulos */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.MuiTypography-h6 {
+    font-family: 'Rajdhani', sans-serif !important;
+    letter-spacing: 1px;
+}
+
+/* Inputs (Campos de texto) */
+.MuiInputBase-root {
+    color: #fff !important;
+}
+
+.MuiInputLabel-root {
+    color: var(--text-muted) !important;
+}
+
+.MuiInputLabel-root.Mui-focused {
+    color: var(--accent) !important;
+}
+
+.MuiOutlinedInput-root {
+    background-color: rgba(0, 0, 0, 0.2) !important;
+    border-radius: 8px !important;
+}
+
+.MuiOutlinedInput-notchedOutline {
+    border-color: rgba(255, 255, 255, 0.15) !important;
+}
+
+.Mui-focused .MuiOutlinedInput-notchedOutline {
+    border-color: var(--accent) !important;
+    box-shadow: 0 0 8px rgba(0, 229, 255, 0.15) inset;
+    /* Sombra interna más ligera */
+}
+
+/* Botones Principales */
+.MuiButton-containedPrimary {
+    background: linear-gradient(90deg, #00C6FF 0%, #0072FF 100%) !important;
+    color: #051130 !important;
+    font-family: 'Rajdhani', sans-serif !important;
+    font-weight: bold !important;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3) !important;
+    /* Sombra más simple */
+}
+
+/* --- 3. VENTANAS EMERGENTES (DIALOGS) --- */
+
+.MuiBackdrop-root {
+    background-color: rgba(0, 0, 0, 0.7) !important;
+    /* backdrop-filter: blur(2px);  <-- DESACTIVADO POR RENDIMIENTO (Opcional activarlo si tenés buena PC) */
+}
+
+.MuiDialog-paper {
+    background-color: var(--glass-bg) !important;
+    /* Reducimos el blur a 8px para ganar FPS */
+    backdrop-filter: blur(8px) !important;
+    border: 1px solid rgba(0, 229, 255, 0.2) !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5) !important;
+    border-radius: 12px !important;
+    color: #fff !important;
+}
+
+.MuiDialogTitle-root {
+    font-family: 'Rajdhani', sans-serif !important;
+    text-transform: uppercase;
+    color: var(--accent) !important;
+    border-bottom: 1px solid rgba(0, 229, 255, 0.1);
+    background: rgba(0, 229, 255, 0.02);
+}
+
+/* --- 4. MENÚS Y DROPDOWNS --- */
+.MuiMenu-paper,
+.MuiPopover-paper {
+    background-color: #051130 !important;
+    /* Fondo sólido para menús es más rápido */
+    border: 1px solid rgba(0, 229, 255, 0.3) !important;
+    color: #fff !important;
+}
+
+.MuiMenuItem-root:hover {
+    background-color: rgba(0, 229, 255, 0.1) !important;
+    color: var(--accent) !important;
+}
+
+.MuiMenuItem-root.Mui-selected {
+    background-color: rgba(0, 229, 255, 0.2) !important;
+    border-left: 3px solid var(--accent);
+}
+
+/* --- 5. TABLAS DE REPORTES (Data Grids) --- */
+
+.MuiTableContainer-root {
+    background-color: transparent !important;
+    box-shadow: none !important;
+}
+
+.MuiTableCell-head {
+    background-color: rgba(0, 229, 255, 0.05) !important;
+    color: var(--accent) !important;
+    font-family: 'Rajdhani', sans-serif !important;
+    font-weight: 700 !important;
+    text-transform: uppercase;
+    border-bottom: 1px solid rgba(0, 229, 255, 0.2) !important;
+}
+
+.MuiTableCell-body {
+    color: #e0e0e0 !important;
+    font-family: 'Inter', monospace !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
+    font-size: 0.85rem !important;
+}
+
+/* Hover ligero en filas */
+.MuiTableRow-root:hover {
+    background-color: rgba(255, 255, 255, 0.03) !important;
+}
+
+/* Paginación */
+.MuiTablePagination-root {
+    color: rgba(255, 255, 255, 0.7) !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+.MuiTablePagination-selectIcon,
+.MuiTablePagination-actions button {
+    color: var(--accent) !important;
+}
+
+/* --- 6. LEAFLET (MAPA) --- */
+.leaflet-popup-content-wrapper {
+    background-color: rgba(5, 17, 48, 0.95) !important;
+    color: #fff !important;
+    border: 1px solid var(--accent) !important;
+    border-radius: 8px !important;
+}
+
+.leaflet-popup-tip {
+    background-color: var(--accent) !important;
+}
+
+.leaflet-bar a {
+    background-color: rgba(5, 17, 48, 0.9) !important;
+    color: var(--accent) !important;
+    border-bottom: 1px solid rgba(0, 229, 255, 0.3) !important;
+}
+
+.leaflet-bar a:hover {
+    background-color: var(--accent) !important;
+    color: #000 !important;
+}
+
+/* OCULTAR CONTROLES NATIVOS DEL MAPA */
+.maplibregl-ctrl-top-right,
+.mapboxgl-ctrl-top-right,
+.maplibregl-ctrl-group,
+.mapboxgl-ctrl-group {
+    display: none !important;
+}
+
+/* Opcional: Ocultar el logo de copyright si te molesta (cuidado con la licencia) */
+.maplibregl-ctrl-bottom-right {
+    display: none !important;
+}
+
+/* ==========================================================================
+   MODO DE BAJO RENDIMIENTO (PERFORMANCE MODE)
+   Inyectado dinámicamente para PCs sin aceleración de hardware
+   ========================================================================== */
+body.performance-mode * {
+    /* Deshabilitar Glassmorphism (El mayor problema de CPU) */
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    
+    /* Convertir fondos semi-transparentes a sólidos suaves para no perder legibilidad */
+    background-color: var(--primary) !important;
+    
+    /* Remover sombras difuminadas complejas */
+    box-shadow: none !important;
+    text-shadow: none !important;
+    
+    /* Acelerar o remover transiciones largas */
+    transition-duration: 0.05s !important;
+    animation-duration: 0.05s !important;
+}
+
+/* Excepciones donde necesitamos los botones o inputs visibles a pesar del fondo sólido */
+body.performance-mode .MuiButton-root,
+body.performance-mode .MuiInputBase-root {
+    background-color: rgba(255, 255, 255, 0.05) !important;
+    border: 1px solid rgba(0, 229, 255, 0.3) !important;
+}
+
+/* Fondo principal de paneles y layout en modo rendimiento */
+body.performance-mode .MuiPaper-root,
+body.performance-mode .MuiDrawer-paper,
+body.performance-mode .leaflet-popup-content-wrapper {
+    background-color: #030814 !important; /* Muy negro para simular el azul original */
+    border: 1px solid #00E5FF !important;
+}

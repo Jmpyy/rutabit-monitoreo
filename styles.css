@@ -1,0 +1,241 @@
+/* =========================================
+   RUTABIT GLOBAL OVERRIDES
+   Forcing the look & feel onto Traccar
+   ========================================= */
+
+:root {
+  /* Core Palette */
+  --primary: #051130;
+  --secondary: #0a1f5c;
+  --accent: #00E5FF;
+  /* Cyan Tech */
+  --text-main: #ffffff;
+  --text-muted: rgba(255, 255, 255, 0.7);
+  --glass: rgba(5, 17, 48, 0.85);
+
+  /* Traccar/MUI Specific Overrides (Variables predicted based on MUI usage) */
+  --mui-palette-primary-main: #00E5FF !important;
+  --mui-palette-primary-dark: #00b8cc !important;
+  --mui-palette-background-default: #051130 !important;
+  --mui-palette-background-paper: #0a1f5c !important;
+  --mui-palette-text-primary: #ffffff !important;
+}
+
+html,
+body {
+  height: 100%;
+  background-color: var(--primary);
+  color: var(--text-main);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif !important;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  /* App handles scrolling */
+}
+
+/* Background Grid Effect (Optional - matches login) */
+body::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image:
+    linear-gradient(rgba(0, 229, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 229, 255, 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.root {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+/* --- TRACCAR UI OVERRIDES --- */
+
+/* App Bar / Header */
+header,
+.MuiAppBar-root {
+  background-color: var(--glass) !important;
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(0, 229, 255, 0.1);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4) !important;
+}
+
+/* Sidebars / Drawers / Cards */
+.MuiDrawer-paper,
+.MuiPaper-root,
+.MuiCard-root {
+  background-color: rgba(10, 31, 92, 0.95) !important;
+  /* Secondary Translucent */
+  color: #fff !important;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Inputs & Forms */
+.MuiInputBase-root {
+  color: #fff !important;
+}
+
+.MuiInputLabel-root {
+  color: var(--text-muted) !important;
+}
+
+.MuiInputLabel-root.Mui-focused {
+  color: var(--accent) !important;
+}
+
+.MuiOutlinedInput-notchedOutline {
+  border-color: rgba(255, 255, 255, 0.2) !important;
+}
+
+.Mui-focused .MuiOutlinedInput-notchedOutline {
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 8px rgba(0, 229, 255, 0.3);
+}
+
+/* Buttons */
+.MuiButton-containedPrimary {
+  background-color: var(--accent) !important;
+  color: #051130 !important;
+  /* Contrast text on Cyan */
+  font-weight: bold !important;
+  box-shadow: 0 0 10px rgba(0, 229, 255, 0.4) !important;
+}
+
+.MuiButton-containedPrimary:hover {
+  background-color: #fff !important;
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.5) !important;
+}
+
+/* Map Controls (Zoom, Layers on the map) */
+.leaflet-bar a {
+  background-color: var(--secondary) !important;
+  color: var(--accent) !important;
+  border-color: rgba(0, 229, 255, 0.3) !important;
+}
+
+.leaflet-bar a:hover {
+  background-color: var(--accent) !important;
+  color: var(--primary) !important;
+}
+
+/* Popups on Map */
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background-color: var(--secondary) !important;
+  color: #fff !important;
+  border: 1px solid var(--accent);
+}
+
+/* ==========================================================================
+   RUTABIT GLOBAL CYBERPUNK THEME - DIALOGS & INPUTS
+   ========================================================================== */
+
+/* 1. VENTANAS EMERGENTES (DIALOGS) - El efecto vidrio */
+.MuiDialog-paper {
+  background-color: rgba(5, 17, 48, 0.95) !important;
+  backdrop-filter: blur(12px) !important;
+  border: 1px solid rgba(0, 229, 255, 0.3) !important;
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.8) !important;
+  border-radius: 16px !important;
+  color: #ffffff !important;
+}
+
+/* Títulos de las ventanas */
+.MuiDialogTitle-root {
+  font-family: 'Rajdhani', sans-serif !important;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: #00E5FF !important;
+  border-bottom: 1px solid rgba(0, 229, 255, 0.1);
+  background: linear-gradient(90deg, rgba(0, 229, 255, 0.05) 0%, transparent 100%);
+}
+
+/* 2. CAMPOS DE TEXTO (INPUTS) - Adiós al fondo blanco */
+.MuiInputBase-root {
+  color: #ffffff !important;
+  font-family: 'Inter', sans-serif !important;
+}
+
+/* El recuadro del input */
+.MuiOutlinedInput-root {
+  background-color: rgba(0, 0, 0, 0.3) !important;
+  border-radius: 8px !important;
+  transition: all 0.3s ease !important;
+}
+
+/* Bordes de los inputs */
+.MuiOutlinedInput-notchedOutline {
+  border-color: rgba(255, 255, 255, 0.15) !important;
+}
+
+/* Cuando hacés clic en el input (Focus) */
+.MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline {
+  border-color: #00E5FF !important;
+  box-shadow: 0 0 10px rgba(0, 229, 255, 0.2) inset;
+}
+
+/* Etiquetas (Labels) de los inputs */
+.MuiInputLabel-root {
+  color: rgba(255, 255, 255, 0.5) !important;
+}
+
+.MuiInputLabel-root.Mui-focused {
+  color: #00E5FF !important;
+}
+
+/* 3. BOTONES EN VENTANAS (Aceptar / Cancelar) */
+.MuiDialogActions-root .MuiButton-root {
+  font-family: 'Rajdhani', sans-serif !important;
+  font-weight: bold !important;
+  letter-spacing: 1px;
+}
+
+/* Botón Principal (Aceptar/Guardar) */
+.MuiDialogActions-root .MuiButton-textPrimary {
+  color: #051130 !important;
+  background: linear-gradient(90deg, #00C6FF 0%, #0072FF 100%);
+  padding: 6px 20px !important;
+  border-radius: 6px !important;
+  box-shadow: 0 0 15px rgba(0, 229, 255, 0.3);
+}
+
+.MuiDialogActions-root .MuiButton-textPrimary:hover {
+  box-shadow: 0 0 25px rgba(0, 229, 255, 0.6);
+}
+
+/* Botón Secundario (Cancelar) */
+.MuiDialogActions-root .MuiButton-textSecondary,
+.MuiButton-textInherit {
+  color: rgba(255, 255, 255, 0.5) !important;
+}
+
+.MuiDialogActions-root .MuiButton-textSecondary:hover {
+  color: #ff4444 !important;
+  background: rgba(255, 68, 68, 0.1) !important;
+}
+
+/* 4. MENÚS DESPLEGABLES (Selects / Dropdowns) */
+.MuiMenu-paper {
+  background-color: rgba(5, 17, 48, 0.98) !important;
+  border: 1px solid rgba(0, 229, 255, 0.3) !important;
+  color: #fff !important;
+}
+
+.MuiMenuItem-root:hover {
+  background-color: rgba(0, 229, 255, 0.15) !important;
+  color: #00E5FF !important;
+}
+
+.MuiMenuItem-root.Mui-selected {
+  background-color: rgba(0, 229, 255, 0.25) !important;
+  border-left: 3px solid #00E5FF;
+}

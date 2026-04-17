@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <title>RutaBit Sistem | Monitoreo GPS en tiempo real</title>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no"
+    />
+    <meta name="theme-color" content="#060a12" />
+    <meta name="description" content="Plataforma de monitoreo GPS y logistica en tiempo real" />
+
+    <!-- iOS PWA: pantalla completa sin barra del navegador -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="RutaBit" />
+    <meta name="mobile-web-app-capable" content="yes" />
+
+    <!-- Android: pantalla completa -->
+    <meta name="msapplication-TileColor" content="#060a12" />
+    <meta name="msapplication-tap-highlight" content="no" />
+
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon-180x180.png" sizes="180x180" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="stylesheet" href="/styles.css" />
+
+    <!-- LCP Optimization -->
+    <link rel="preload" href="/assets/img/brand/rutabit-logo.png" as="image" fetchpriority="high" />
+
+    <!-- Core Styles & Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="/assets/css/bootstrap/bootstrap.min.css" />
+    <link rel="stylesheet" href="/assets/css/aos.css" />
+    <link rel="stylesheet" href="/assets/css/main.css" />
+    <style>
+      /* Rutabit Loader System */
+      .rutabit-splash {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        z-index: 9999;
+        background: #051130;
+        transition: opacity 0.5s ease;
+      }
+
+      .loader {
+        position: fixed;
+        top: calc(50% - 30px);
+        left: calc(50% - 30px);
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        border: 3px solid rgba(0, 229, 255, 0.1);
+        border-top-color: #00e5ff;
+        animation:
+          spin 1s linear infinite,
+          glow 2s ease-in-out infinite alternate;
+        box-shadow: 0 0 15px rgba(0, 229, 255, 0.5);
+        z-index: 9999;
+      }
+
+      .loader::before {
+        content: '';
+        position: absolute;
+        top: 5px;
+        right: 5px;
+        bottom: 5px;
+        left: 5px;
+        border: 3px solid transparent;
+        border-radius: 50%;
+        border-bottom-color: #00e5ff;
+        animation: spin 2s linear infinite reverse;
+      }
+
+      @keyframes spin {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+
+      @keyframes glow {
+        100% {
+          box-shadow:
+            0 0 25px rgba(0, 229, 255, 0.9),
+            inset 0 0 10px rgba(0, 229, 255, 0.5);
+          border-top-color: #00ffff;
+        }
+      }
+    </style>
+  </head>
+
+  <body class="bg-tech-grid">
+    <noscript
+      >Habilitá JavaScript para usar
+      <a href="https://rutabit.com.ar/">RutaBit - Sistema de Monitoreo</a>.</noscript
+    >
+    <div id="root" class="root"></div>
+    <div class="loader"></div>
+    <script type="module" src="/src/index.jsx" onerror="alert('Loading error.')"></script>
+  </body>
+</html>
